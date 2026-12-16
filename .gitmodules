@@ -1,0 +1,3 @@
+[submodule "external/subprocess.h"]
+	path = external/subprocess.h
+	url = https://github.com/sheredom/subprocess.h.git

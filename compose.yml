@@ -1,0 +1,12 @@
+services:
+  test:
+    build:
+      context: .
+      target: debug
+    command: ctest --test-dir /build --output-on-failure
+
+  app:
+    build:
+      context: .
+      target: release
+    command: [ /usr/bin/time, -v, /build/subprocess ]
