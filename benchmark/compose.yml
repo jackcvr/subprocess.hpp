@@ -1,0 +1,29 @@
+x-build: &build
+  context: ..
+  dockerfile: benchmark/Dockerfile
+
+services:
+  sheredom:
+    build:
+      <<: *build
+      target: sheredom
+
+  subprocess-hpp:
+    build:
+      <<: *build
+      target: this-lib
+
+  benman64:
+    build:
+      <<: *build
+      target: benman64
+
+  arun11299:
+    build:
+      <<: *build
+      target: arun11299
+
+  rajatjain1997:
+    build:
+      <<: *build
+      target: rajatjain1997
