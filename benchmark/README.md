@@ -18,10 +18,12 @@ docker compose -f benchmark/compose.yml up --build
 
 ## Results
 
+Average across 3 runs:
+
 | Service | Library | Max RSS (KB) | Minor Page Faults |
 | --- | --- | ---: | ---: |
-| `sheredom` | [sheredom/subprocess.h](https://github.com/sheredom/subprocess.h) | 3296 | 211 |
-| `subprocess-hpp` | this library (`include/subprocess/subprocess.hpp`) | 3308 | 213 |
-| `rajatjain1997` | [rajatjain1997/subprocess](https://github.com/rajatjain1997/subprocess) | 3484 | 215 |
-| `arun11299` | [arun11299/cpp-subprocess](https://github.com/arun11299/cpp-subprocess) | 3540 | 267 |
-| `benman64` | [benman64/subprocess](https://github.com/benman64/subprocess) | 3664 | 221 |
+| `subprocess-hpp` | this library (`include/subprocess/subprocess.hpp`) | 3329.3 | 213.3 |
+| `rajatjain1997` | [rajatjain1997/subprocess](https://github.com/rajatjain1997/subprocess) | 3388.0 | 215.0 |
+| `sheredom` | [sheredom/subprocess.h](https://github.com/sheredom/subprocess.h) | 3414.7 | 214.3 |
+| `arun11299` | [arun11299/cpp-subprocess](https://github.com/arun11299/cpp-subprocess) | 3637.3 | 265.3 |
+| `benman64` | [benman64/subprocess](https://github.com/benman64/subprocess) | 3862.7 | 223.3 |
