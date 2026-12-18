@@ -7,15 +7,16 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     time \
   && rm -rf /var/lib/apt/lists/*
 
-ENV CXXFLAGS="-std=c++20 -O3 -DNDEBUG -ffunction-sections -fdata-sections" \
+ENV CFLAGS="-std=c17 -O3 -DNDEBUG -ffunction-sections -fdata-sections" \
+    CXXFLAGS="-std=c++20 -O3 -DNDEBUG -ffunction-sections -fdata-sections" \
     LDFLAGS="-Wl,--gc-sections -Wl,--as-needed -Wl,-O1 -s"
 
 WORKDIR /build
 
 FROM base AS sheredom
 COPY external/subprocess.h/subprocess.h /deps/sheredom/subprocess.h
-COPY benchmark/src/sheredom.cpp /src/main.cpp
-RUN g++ ${CXXFLAGS} -I/deps/sheredom /src/main.cpp ${LDFLAGS} -o /build/bench_sheredom
+COPY benchmark/src/sheredom.c /src/main.c
+RUN gcc ${CFLAGS} -I/deps/sheredom /src/main.c ${LDFLAGS} -o /build/bench_sheredom
 CMD ["/usr/bin/time", "-v", "/build/bench_sheredom"]
 
 FROM base AS this-lib
